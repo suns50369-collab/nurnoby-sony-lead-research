@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Verified prospect lists of US home-service contractors — HVAC, roofing, plumbing, electrical and garage door — hand-researched and email-verified for marketing agencies and software vendors." />
+    <link rel="icon" href="data:," />
+    <title>Nurnoby Sony — Home Service Contractor Lists</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f7f6f3;
+        --surface: #ffffff;
+        --surface-2: #efede8;
+        --ink: #1c2321;
+        --ink-soft: #4a5550;
+        --ink-faint: #6d7a74;
+        --line: #d9d6cf;
+        --line-strong: #b9b5aa;
+        --accent: #0e6b4f;
+        --accent-ink: #ffffff;
+        --accent-soft: #e2efe9;
+        --amber: #b45309;
+        --amber-soft: #f7ead3;
+        --header-bg: #17352c;
+        --header-ink: #eef4f1;
+        --header-soft: #a9c4b9;
+        --check: #0e6b4f;
+        --radius: 10px;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121614;
+          --surface: #1b201e;
+          --surface-2: #232926;
+          --ink: #e8ece9;
+          --ink-soft: #b3bcb7;
+          --ink-faint: #8b968f;
+          --line: #333a37;
+          --line-strong: #4a534e;
+          --accent: #3cb58c;
+          --accent-ink: #0d1f18;
+          --accent-soft: #1d332b;
+          --amber: #e0a458;
+          --amber-soft: #3a2d1a;
+          --header-bg: #0e2019;
+          --header-ink: #eef4f1;
+          --header-soft: #93b3a5;
+          --check: #3cb58c;
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Archivo", system-ui, sans-serif; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+      p { margin: 0; }
+      a { color: var(--accent); }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Header band ---------- */
+      .hero {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 56px 0 76px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute; inset: -70px 0;
+        background-image: radial-gradient(rgba(255,255,255,.13) 1.2px, transparent 1.4px);
+        background-size: 24px 24px;
+        opacity: .45;
+        pointer-events: none;
+        will-change: transform;
+      }
+      .hero::before {
+        content: ""; position: absolute; width: 62%; height: 130%;
+        right: -12%; top: -35%;
+        background: radial-gradient(closest-side, rgba(127,209,174,.15), rgba(127,209,174,0) 72%);
+        animation: heroDrift 11s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+      @keyframes heroDrift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-6%, 9%) scale(1.12); } }
+      .hero .wrap { position: relative; }
+      .hero-top {
+        display: flex; flex-wrap: wrap; gap: 12px 28px;
+        align-items: baseline; justify-content: space-between;
+        border-bottom: 1px solid rgba(255,255,255,.16);
+        padding-bottom: 20px; margin-bottom: 44px;
+      }
+      .brand { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: .01em; }
+      .brand span { color: var(--header-soft); font-weight: 600; }
+      .hero-nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+      .hero-nav a { color: var(--header-ink); text-decoration: none; padding: 8px 2px; display: inline-block; }
+      .hero-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 40px 56px; align-items: center; }
+      .hero h1 { font-size: clamp(34px, 5.4vw, 56px); font-weight: 800; max-width: 15em; }
+      .hero h1 .w { display: inline-block; }
+      .hero h1 em {
+        font-style: normal; color: #7fd1ae;
+        background-image: linear-gradient(rgba(127,209,174,.30), rgba(127,209,174,.30));
+        background-repeat: no-repeat;
+        background-size: 0% 34%;
+        background-position: 0 92%;
+        animation: rise .85s cubic-bezier(.22,.61,.36,1) .48s both, hlSweep .8s cubic-bezier(.22,.61,.36,1) 1.3s forwards;
+      }
+      @keyframes hlSweep { to { background-size: 100% 34%; } }
+      .hero-sub { margin-top: 20px; font-size: clamp(17px, 2.2vw, 20px); color: var(--header-soft); max-width: 44em; }
+      .trades { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+      .trade {
+        font-family: "IBM Plex Mono", monospace; font-size: 13.5px; font-weight: 500;
+        border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
+        padding: 7px 14px; color: var(--header-ink);
+        animation: tradeGlow 5.2s ease-in-out infinite;
+      }
+      .trade:nth-child(2) { animation-delay: .7s; }
+      .trade:nth-child(3) { animation-delay: 1.4s; }
+      .trade:nth-child(4) { animation-delay: 2.1s; }
+      .trade:nth-child(5) { animation-delay: 2.8s; }
+      @keyframes tradeGlow {
+        0%, 100% { border-color: rgba(255,255,255,.35); background: rgba(127,209,174,0); }
+        50% { border-color: rgba(127,209,174,.9); background: rgba(127,209,174,.13); }
+      }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "Archivo", sans-serif; font-weight: 700; font-size: 16px;
+        text-decoration: none; border-radius: var(--radius);
+        padding: 13px 22px; min-height: 48px; cursor: pointer; border: 1px solid transparent;
+      }
+      .btn-solid { background: #7fd1ae; color: #0d1f18; }
+      .btn-solid:hover { background: #93dcbc; }
+      .btn-ghost { border-color: rgba(255,255,255,.45); color: var(--header-ink); background: transparent; }
+      .btn-ghost:hover { border-color: #fff; }
+      .hero-note { margin-top: 18px; font-size: 14.5px; color: var(--header-soft); }
+
+      /* Hero stat strip */
+      .hero-stats {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 28px;
+        margin-top: 54px; padding-top: 26px;
+        border-top: 1px solid rgba(255,255,255,.16);
+      }
+      .hstat-num { display: block; font-family: "Archivo", sans-serif; font-weight: 800; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.05; color: #7fd1ae; animation: statGlow 5.5s ease-in-out infinite; }
+      @keyframes statGlow { 0%, 100% { text-shadow: 0 0 0 rgba(127,209,174,0); } 50% { text-shadow: 0 0 20px rgba(127,209,174,.5); } }
+      .hstat-label { display: block; margin-top: 6px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--header-soft); }
+
+      /* Entrance rise (hero) */
+      .rise { animation: rise .85s cubic-bezier(.22,.61,.36,1) both; animation-delay: var(--rd, 0s); }
+      @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+      /* 3D sample-list scene */
+      .scene { perspective: 1300px; width: 100%; max-width: 470px; margin: 0 auto; padding: 22px 10px 26px; position: relative; }
+      .scene::before {
+        content: ""; position: absolute; inset: 2% -4%;
+        background: radial-gradient(closest-side, rgba(127,209,174,.22), rgba(127,209,174,0) 72%);
+        animation: haloPulse 5.5s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes haloPulse { 0%, 100% { opacity: .55; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+      .scene-plx { will-change: transform; position: relative; }
+      .scene-tilt { position: relative; transform-style: preserve-3d; transform: rotateX(7deg) rotateY(-13deg); }
+      .sheet { background: #fdfdfb; color: #1c2321; border-radius: 14px; }
+      .sheet-back {
+        position: absolute; inset: 0;
+        transform: translateZ(-34px) translate(24px, 24px);
+        background: #d7e9df;
+        box-shadow: 0 34px 60px rgba(0,0,0,.35);
+      }
+      .sheet-main {
+        position: relative; transform: translateZ(32px);
+        padding: 20px 22px 12px; overflow: hidden;
+        box-shadow: 0 30px 55px rgba(0,0,0,.38), 0 6px 16px rgba(0,0,0,.22);
+      }
+      .sheet-main::after {
+        content: ""; position: absolute; left: 0; right: 0; top: -18%; height: 56px;
+        background: linear-gradient(180deg, rgba(14,107,79,0), rgba(14,107,79,.16) 55%, rgba(14,107,79,.30));
+        border-bottom: 2px solid rgba(14,107,79,.35);
+        animation: scan 9s ease-in-out 1s infinite;
+        pointer-events: none;
+      }
+      @keyframes scan {
+        0% { top: -18%; opacity: 0; }
+        5% { opacity: 1; }
+        20% { top: 104%; opacity: 1; }
+        26%, 100% { top: 104%; opacity: 0; }
+      }
+      .sheet-head {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+        padding-bottom: 12px; border-bottom: 2px solid #e8e6de;
+      }
+      .sheet-title { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 17px; }
+      .sheet-count { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; color: #0e6b4f; }
+      .sheet-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 11px 0; border-bottom: 1px solid #e8e6de;
+        animation: rowIn .55s cubic-bezier(.22,.61,.36,1) both; animation-delay: var(--sd, .9s);
+      }
+      @keyframes rowIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+      .sheet .verified { animation: badgePop .45s cubic-bezier(.34,1.56,.64,1) both; animation-delay: var(--bd, 1.3s); }
+      @keyframes badgePop { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+      .sheet-row:last-of-type { border-bottom: none; }
+      .sheet-biz { font-weight: 700; font-size: 15px; line-height: 1.3; }
+      .sheet-meta { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: #6d7a74; }
+      .sheet-foot { padding: 10px 0 8px; font-size: 13px; color: #4a5550; border-top: 1px solid #e8e6de; }
+      .sheet .verified { color: #0e6b4f; background: #e2efe9; flex-shrink: 0; }
+      .chip {
+        position: absolute; z-index: 2;
+        background: #ffffff; color: #1c2321;
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        border-radius: 999px; padding: 9px 15px; white-space: nowrap;
+        box-shadow: 0 16px 32px rgba(0,0,0,.32);
+      }
+      .chip b { color: #0e6b4f; }
+      .chip-1 { top: -14px; right: 4%; transform: translateZ(96px); animation: floaty 6s ease-in-out infinite; }
+      .chip-2 { bottom: 20%; left: -30px; transform: translateZ(82px); animation: floaty 7.2s ease-in-out .8s infinite; }
+      .chip-3 { bottom: -12px; right: 9%; transform: translateZ(112px); animation: floaty 6.6s ease-in-out .4s infinite; }
+      @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+
+      /* ---------- Sections ---------- */
+      section { padding: 64px 0; }
+      section + section { border-top: 1px solid var(--line); }
+      .sec-head { max-width: 46em; margin-bottom: 36px; }
+      .sec-head h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; }
+      .sec-head p { margin-top: 12px; color: var(--ink-soft); font-size: 18px; }
+
+      /* Sample table */
+      .table-scroll { overflow-x: auto; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); }
+      table { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 14.5px; }
+      th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+      thead th {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint);
+        background: var(--surface-2); border-bottom: 1px solid var(--line-strong);
+      }
+      tbody tr:last-child td { border-bottom: none; }
+      td.biz { font-weight: 700; }
+      .verified {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600;
+        color: var(--accent); background: var(--accent-soft);
+        border-radius: 999px; padding: 3px 10px;
+      }
+      .verified::before { content: "✓"; font-weight: 700; }
+      .table-caption { margin-top: 12px; font-size: 14px; color: var(--ink-faint); }
+
+      /* "What you receive" — spreadsheet window */
+      .sheet-window {
+        border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden;
+        background: var(--surface);
+        box-shadow: 0 24px 48px rgba(20,30,25,.10), 0 4px 12px rgba(20,30,25,.05);
+      }
+      .sheet-bar {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+        padding: 12px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line-strong);
+      }
+      .sheet-file { display: flex; align-items: center; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
+      .sheet-dots { display: inline-flex; gap: 6px; }
+      .sheet-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-strong); display: block; }
+      .sheet-dots i:first-child { background: var(--accent); }
+      .sheet-dots i:nth-child(2) { background: var(--amber); }
+      .sheet-fmts { display: flex; gap: 8px; }
+      .sheet-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .dl-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "Archivo", sans-serif; font-weight: 700; font-size: 14.5px;
+        background: var(--accent); color: var(--accent-ink);
+        border: 1px solid transparent; border-radius: 8px;
+        padding: 9px 16px; min-height: 42px; cursor: pointer; white-space: nowrap;
+      }
+      .dl-btn:hover { filter: brightness(1.08); }
+      .dl-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .fmt-chip {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 11px; color: var(--ink-soft);
+        background: var(--surface);
+      }
+      .sheet-window .table-scroll { border: none; border-radius: 0; }
+      thead .col-letters th {
+        text-align: center; text-transform: none; letter-spacing: 0;
+        font-size: 11.5px; padding: 6px 14px;
+        background: var(--surface); color: var(--ink-faint);
+        border-bottom: 1px solid var(--line);
+      }
+      th.rownum-h, td.rownum {
+        width: 44px; text-align: center; color: var(--ink-faint);
+        font-family: "IBM Plex Mono", monospace; font-size: 12px;
+      }
+      tbody tr { transition: background-color .2s ease; }
+      tbody tr:nth-child(even) { background: var(--bg); }
+      tbody tr:hover { background: var(--accent-soft); }
+      .sheet-summary {
+        display: flex; flex-wrap: wrap; gap: 8px 0;
+        border-top: 1px solid var(--line-strong); background: var(--surface-2);
+        padding: 13px 16px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; color: var(--ink-soft);
+      }
+      .sheet-summary span { display: inline-flex; align-items: center; }
+      .sheet-summary span + span::before { content: "·"; margin: 0 12px; color: var(--ink-faint); }
+      .sheet-summary b { color: var(--accent); margin-right: 6px; }
+      .js .sheet-window.inview tbody tr { animation: rowIn .55s cubic-bezier(.22,.61,.36,1) both; }
+      .js .sheet-window.inview tbody tr:nth-child(2) { animation-delay: .09s; }
+      .js .sheet-window.inview tbody tr:nth-child(3) { animation-delay: .18s; }
+
+      /* Services — overview tiles + detail panel */
+      .svc-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+      .svc-tile {
+        font: inherit; text-align: left; color: var(--ink); cursor: pointer;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 18px 16px; min-height: 44px;
+        display: flex; flex-direction: column; gap: 6px;
+        transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+      }
+      .svc-tile:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: 0 12px 24px rgba(20,30,25,.09); }
+      .svc-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .svc-tile[aria-selected="true"] {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent), 0 14px 28px rgba(20,30,25,.10);
+      }
+      .svc-num { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; color: var(--accent); }
+      .svc-tile-title { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; }
+      .svc-tile-line { color: var(--ink-soft); font-size: 15px; line-height: 1.45; }
+      .svc-tile-cta { margin-top: auto; padding-top: 8px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+      .svc-tile-cta::after { content: " ↓"; }
+      .svc-tile[aria-selected="true"] .svc-tile-cta::after { content: " ↑"; }
+      /* Services entrance — tiles rise one by one, staggered like the package cards.
+         The svc-anim class is added by JS; without it the tiles simply stay visible. */
+      .svc-overview.svc-anim .svc-tile {
+        animation: svcTileIn .7s cubic-bezier(.22,.61,.36,1) backwards;
+        animation-play-state: paused;
+      }
+      .svc-overview.svc-anim .svc-tile:nth-child(2) { animation-delay: .1s; }
+      .svc-overview.svc-anim .svc-tile:nth-child(3) { animation-delay: .2s; }
+      .svc-overview.svc-anim .svc-tile:nth-child(4) { animation-delay: .3s; }
+      .svc-overview.svc-anim.inview .svc-tile { animation-play-state: running; }
+      @keyframes svcTileIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+      .svc-panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 28px 30px;
+      }
+      .svc-panel.active { animation: panelIn .55s cubic-bezier(.22,.61,.36,1) both; }
+      @keyframes panelIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+      .svc-panel.active h3 { animation: panelItemIn .5s cubic-bezier(.22,.61,.36,1) .07s both; }
+      .svc-panel.active > p { animation: panelItemIn .5s cubic-bezier(.22,.61,.36,1) .14s both; }
+      .svc-panel.active li { animation: panelItemIn .5s cubic-bezier(.22,.61,.36,1) both; }
+      .svc-panel.active li:nth-child(1) { animation-delay: .21s; }
+      .svc-panel.active li:nth-child(2) { animation-delay: .28s; }
+      .svc-panel.active li:nth-child(3) { animation-delay: .35s; }
+      .svc-panel.active li:nth-child(4) { animation-delay: .42s; }
+      @keyframes panelItemIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+      .svc-panel h3 { font-size: 21px; font-weight: 700; margin-bottom: 10px; }
+      .svc-panel > p { color: var(--ink-soft); max-width: 52em; }
+      .svc-panel ul { margin: 16px 0 0; padding: 0; list-style: none; columns: 2; column-gap: 40px; }
+      .svc-panel li { padding: 5px 0 5px 26px; position: relative; color: var(--ink-soft); break-inside: avoid; }
+      .svc-panel li::before { content: "✓"; position: absolute; left: 0; color: var(--check); font-weight: 700; }
+
+      /* Packages */
+      .pkg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+      .pkg {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px 24px; display: flex; flex-direction: column;
+        transition: transform .3s ease, box-shadow .3s ease;
+      }
+      .pkg:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(20,30,25,.10); }
+      .pkg.featured { border: 2px solid var(--accent); padding: 25px 23px; }
+      .pkg-name { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-faint); }
+      .pkg.featured .pkg-name { color: var(--accent); }
+      .pkg-price { font-family: "Archivo", sans-serif; font-size: 38px; font-weight: 800; margin-top: 10px; }
+      .pkg-price small { font-size: 15px; font-weight: 600; color: var(--ink-faint); }
+      .pkg-rows { font-weight: 700; margin-top: 2px; }
+      .pkg ul { margin: 16px 0 22px; padding: 0; list-style: none; flex: 1; }
+      .pkg li { padding: 5px 0 5px 24px; position: relative; font-size: 15.5px; color: var(--ink-soft); }
+      .pkg li::before { content: "✓"; position: absolute; left: 0; color: var(--check); font-weight: 700; }
+      .pkg .btn { justify-content: center; width: 100%; }
+      .btn-accent { background: var(--accent); color: var(--accent-ink); }
+      .btn-accent:hover { filter: brightness(1.08); }
+      .btn-outline { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+      .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+      .pkg-note { margin-top: 18px; color: var(--ink-soft); font-size: 15.5px; }
+
+      /* Process */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+      .step { border-top: 3px solid var(--accent); padding-top: 18px; }
+      .step-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .08em; }
+      .step h3 { font-size: 19px; font-weight: 700; margin: 8px 0 8px; }
+      .step p { color: var(--ink-soft); font-size: 15.5px; }
+
+      /* Why me + who for */
+      .two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; }
+      .why-list { list-style: none; margin: 0; padding: 0; }
+      .why-list li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+      .why-list li:first-child { padding-top: 0; }
+      .why-list li:last-child { border-bottom: none; }
+      .why-list h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+      .why-list p { color: var(--ink-soft); font-size: 16px; }
+      .sources-box {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px 26px; align-self: start;
+      }
+      .sources-box h3 { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+      .sources-box ul { margin: 0; padding: 0; list-style: none; }
+      .sources-box li { padding: 6px 0 6px 24px; position: relative; color: var(--ink-soft); font-size: 15.5px; }
+      .sources-box li::before { content: "—"; position: absolute; left: 2px; color: var(--ink-faint); }
+      .sources-box p { margin-top: 14px; font-size: 14.5px; color: var(--ink-faint); }
+
+      /* Order builder */
+      .builder {
+        background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius);
+        padding: 30px 32px;
+      }
+      .builder-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .field label { display: block; font-family: "Archivo", sans-serif; font-weight: 700; font-size: 14.5px; margin-bottom: 8px; }
+      .field select {
+        width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line-strong); border-radius: 8px;
+        padding: 10px 12px; min-height: 48px;
+      }
+      .draft {
+        margin-top: 22px; background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 8px; padding: 18px 20px;
+        font-family: "IBM Plex Mono", monospace; font-size: 14px; line-height: 1.65;
+        white-space: pre-wrap; word-break: break-word;
+      }
+      .builder-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+      .builder-actions .btn { font-size: 15.5px; }
+      .copy-status { align-self: center; font-size: 14.5px; color: var(--accent); font-weight: 600; }
+
+      /* Sample / contact band */
+      .contact-band { background: var(--header-bg); color: var(--header-ink); }
+      .contact-band h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; max-width: 22em; }
+      .contact-band p { margin-top: 14px; color: var(--header-soft); max-width: 46em; font-size: 18px; }
+      .contact-band .hero-ctas { margin-top: 28px; }
+      .email-big {
+        font-family: "IBM Plex Mono", monospace; font-size: clamp(16px, 2.6vw, 21px);
+        color: #7fd1ae; text-decoration: none; word-break: break-all;
+      }
+      .email-big:hover { text-decoration: underline; }
+      footer { padding: 28px 0 40px; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: var(--ink-faint); font-size: 14.5px; }
+
+      /* Scroll reveal (elements are marked by JS; without JS everything stays visible) */
+      .js [data-reveal] {
+        opacity: 0; transform: translateY(24px);
+        transition: opacity .7s ease, transform .7s cubic-bezier(.22,.61,.36,1);
+      }
+      .js [data-reveal].inview { opacity: 1; transform: none; }
+
+      @media (max-width: 980px) {
+        .hero-stats { grid-template-columns: repeat(2, 1fr); }
+        .pkg-grid { grid-template-columns: repeat(2, 1fr); }
+        .steps { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 46px; }
+        .hero h1 { max-width: 18em; }
+        .svc-overview { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 720px) {
+        section { padding: 48px 0; }
+        .hero { padding: 40px 0 52px; }
+        .two-col, .builder-grid { grid-template-columns: 1fr; }
+        .scene { max-width: 400px; padding-left: 0; padding-right: 0; }
+        .chip-2 { left: -8px; }
+        .svc-panel { padding: 22px 20px; }
+        .svc-panel ul { columns: 1; }
+        .builder { padding: 24px 20px; }
+        .table-scroll { overflow-x: visible; border: none; background: transparent; border-radius: 0; }
+        table { min-width: 0; font-size: 15px; }
+        thead { display: none; }
+        tbody tr {
+          display: block; background: var(--surface);
+          border: 1px solid var(--line-strong); border-radius: var(--radius);
+          padding: 6px 16px; margin-bottom: 12px;
+        }
+        tbody tr:last-child { margin-bottom: 0; }
+        tbody td {
+          display: flex; justify-content: space-between; align-items: baseline;
+          gap: 18px; padding: 8px 0; white-space: normal; text-align: right;
+        }
+        tbody td::before {
+          content: attr(data-label);
+          font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint);
+          text-align: left; flex-shrink: 0;
+        }
+        tbody td:last-child { border-bottom: none; }
+        tbody td.rownum { display: none; }
+        .sheet-summary span + span::before { margin: 0 8px; }
+      }
+      @media (max-width: 480px) {
+        .pkg-grid, .steps { grid-template-columns: 1fr; }
+        .svc-overview { grid-template-columns: 1fr; }
+        .hero-ctas .btn { width: 100%; justify-content: center; }
+        .sheet-main { padding: 16px 16px 10px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .rise, .chip, .svc-panel.active, .svc-panel.active h3, .svc-panel.active > p, .svc-panel.active li, .svc-overview.svc-anim .svc-tile, .sheet-row, .sheet .verified, .sheet-main::after, .scene::before, .hero h1 em, .js .sheet-window.inview tbody tr, .hero::before, .trade, .hstat-num { animation: none; }
+        .hero h1 em { background-size: 100% 34%; }
+        .svc-tile, .pkg, .js [data-reveal] { transition: none; }
+        .js [data-reveal] { opacity: 1; transform: none; }
+      }
+    </style>
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+      <div class="hero-bg" data-plx="0.1" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-top">
+          <div class="brand">Nurnoby Sony <span>— Lead Research</span></div>
+          <nav class="hero-nav" aria-label="Page sections">
+            <a href="#services">Services</a>
+            <a href="#packages">Packages</a>
+            <a href="#process">Process</a>
+            <a href="#why">Why me</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1><span class="w rise" style="--rd:0s">Verified</span> <span class="w rise" style="--rd:.06s">prospect</span> <span class="w rise" style="--rd:.12s">lists</span> <span class="w rise" style="--rd:.18s">of</span> <span class="w rise" style="--rd:.24s">US</span> <span class="w rise" style="--rd:.30s">home-service</span> <span class="w rise" style="--rd:.36s">contractors,</span> <em>researched by hand.</em></h1>
+            <p class="hero-sub rise" style="--rd:.62s">
+              I build clean, ready-to-use lists of HVAC, roofing, plumbing, electrical and garage-door
+              companies for the marketing agencies and software vendors who sell to them. Every business
+              is found and checked manually, and every email address is verified before it reaches you.
+            </p>
+            <div class="trades rise" style="--rd:.72s" aria-label="Trades covered">
+              <span class="trade">HVAC</span>
+              <span class="trade">Roofing</span>
+              <span class="trade">Plumbing</span>
+              <span class="trade">Electrical</span>
+              <span class="trade">Garage Door</span>
+            </div>
+            <div class="hero-ctas rise" style="--rd:.82s">
+              <a class="btn btn-solid" href="mailto:nurnobysony7@gmail.com?subject=Free%2010-row%20sample%20request&body=Hi%20Nurnoby%2C%0A%0AI%27d%20like%20the%20free%2010-row%20sample.%0A%0ATrade%3A%20%0AState%20%2F%20metro%20area%3A%20%0A%0AThanks!">Get a free 10-row sample</a>
+              <a class="btn btn-ghost" href="#packages">See packages</a>
+            </div>
+            <p class="hero-note rise" style="--rd:.92s">No recycled lists. No scraped dumps. Each list is built fresh for your trade and territory.</p>
+          </div>
+          <div class="scene rise" style="--rd:.3s" aria-hidden="true">
+            <div class="scene-plx" data-plx="-0.045">
+              <div class="scene-tilt" id="sceneTilt">
+                <div class="sheet sheet-back"></div>
+                <div class="sheet sheet-main">
+                  <div class="sheet-head">
+                    <span class="sheet-title">Home services — Texas</span>
+                    <span class="sheet-count"><span id="rowCount">300</span> rows</span>
+                  </div>
+                  <div class="sheet-row" style="--sd:1s">
+                    <div>
+                      <div class="sheet-biz">Example Air &amp; Heat LLC</div>
+                      <div class="sheet-meta">HVAC · Austin, TX</div>
+                    </div>
+                    <span class="verified" style="--bd:1.35s">Verified</span>
+                  </div>
+                  <div class="sheet-row" style="--sd:1.2s">
+                    <div>
+                      <div class="sheet-biz">Example Roofing Co.</div>
+                      <div class="sheet-meta">Roofing · Dallas, TX</div>
+                    </div>
+                    <span class="verified" style="--bd:1.55s">Verified</span>
+                  </div>
+                  <div class="sheet-row" style="--sd:1.4s">
+                    <div>
+                      <div class="sheet-biz">Example Plumbing Pros</div>
+                      <div class="sheet-meta">Plumbing · Houston, TX</div>
+                    </div>
+                    <span class="verified" style="--bd:1.75s">Verified</span>
+                  </div>
+                  <div class="sheet-foot">Every email verified before delivery · CSV or Google Sheets</div>
+                </div>
+                <div class="chip chip-1"><b>✓</b> Emails verified</div>
+                <div class="chip chip-2"><b>★ 4.8</b> avg. Google rating</div>
+                <div class="chip chip-3">Researched <b>by hand</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-stats rise" style="--rd:1s">
+          <div class="hstat">
+            <span class="hstat-num"><span data-count="5">5</span></span>
+            <span class="hstat-label">Trades covered</span>
+          </div>
+          <div class="hstat">
+            <span class="hstat-num"><span data-count="100">100</span>%</span>
+            <span class="hstat-label">Of emails verified before delivery</span>
+          </div>
+          <div class="hstat">
+            <span class="hstat-num"><span data-count="10">10</span></span>
+            <span class="hstat-label">Free sample rows — judge the quality first</span>
+          </div>
+          <div class="hstat">
+            <span class="hstat-num"><span data-count="0">0</span></span>
+            <span class="hstat-label">Recycled or resold lists</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ WHAT A ROW LOOKS LIKE ============ -->
+    <section aria-labelledby="row-heading">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="row-heading">What you receive</h2>
+          <p>A spreadsheet (CSV or Google Sheets) where every row is one real, operating business — with the fields you need to start outreach the same day.</p>
+        </div>
+        <div class="sheet-window">
+          <div class="sheet-bar">
+            <span class="sheet-file">
+              <span class="sheet-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              free-sample-10-rows.csv
+            </span>
+            <span class="sheet-actions">
+              <span class="sheet-fmts" aria-hidden="true">
+                <span class="fmt-chip">Free sample · 10 rows</span>
+                <span class="fmt-chip">CSV</span>
+              </span>
+              <button class="dl-btn" type="button" id="dl-sample">Download free sample (10 rows)</button>
+            </span>
+          </div>
+          <div class="table-scroll" role="region" aria-label="Free sample — 10 verified contractor rows" tabindex="0">
+            <table>
+              <thead>
+                <tr class="col-letters" aria-hidden="true">
+                  <th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th>
+                </tr>
+                <tr>
+                  <th class="rownum-h" aria-hidden="true">#</th>
+                  <th>Business</th>
+                  <th>Trade</th>
+                  <th>City</th>
+                  <th>State</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Website</th>
+                  <th>Verified</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="rownum" aria-hidden="true">1</td>
+                  <td class="biz" data-label="Business">Strike Force HVAC</td>
+                  <td data-label="Trade">HVAC</td>
+                  <td data-label="City">Dallas</td>
+                  <td data-label="State">TX</td>
+                  <td class="mono" data-label="Phone">(214) 570-4966</td>
+                  <td data-label="Email">info@strikeforceac.com</td>
+                  <td data-label="Website">strikeforceac.com</td>
+                  <td data-label="Verified"><span class="verified">Yes</span></td>
+                </tr>
+                <tr>
+                  <td class="rownum" aria-hidden="true">2</td>
+                  <td class="biz" data-label="Business">Dallas Heating and Air Conditioning</td>
+                  <td data-label="Trade">HVAC</td>
+                  <td data-label="City">Dallas</td>
+                  <td data-label="State">TX</td>
+                  <td class="mono" data-label="Phone">972-423-0012</td>
+                  <td data-label="Email">service@dallasheatingac.com</td>
+                  <td data-label="Website">dallasheatingac.com</td>
+                  <td data-label="Verified"><span class="verified">Yes</span></td>
+                </tr>
+                <tr>
+                  <td class="rownum" aria-hidden="true">3</td>
+                  <td class="biz" data-label="Business">MR Air Solutions</td>
+                  <td data-label="Trade">HVAC</td>
+                  <td data-label="City">Dallas</td>
+                  <td data-label="State">TX</td>
+                  <td class="mono" data-label="Phone">(214) 286-5826</td>
+                  <td data-label="Email">info@mrairsolutions.com</td>
+                  <td data-label="Website">mrairsolutions.com</td>
+                  <td data-label="Verified"><span class="verified">Yes</span></td>
+                </tr>
+                <tr>
+                  <td class="rownum" aria-hidden="true">4</td>
+                  <td class="biz" data-label="Business">Arizona Roofers LLC</td>
+                  <td data-label="Trade">Roofing</td>
+                  <td data-label="City">Phoenix</td>
+                  <td data-label="State">AZ</td>
+                  <td class="mono" data-label="Phone">(480) 463-3483</td>
+                  <td data-label="Email">info@arizonaroofers.com</td>
+                  <td data-label="Website">arizonaroofers.com</td>
+                  <td data-label="Verified"><span class="verified">Yes</span></td>
+                </tr>
+                <tr>
+                  <td class="rownum" aria-hidden="true">5</td>
+                  <td class="biz" data-label="Business">Lyons Roofing</td>
+                  <td data-label="Trade">Roofing</td>
+                  <td data-label="City">Phoenix</td>
+                  <td data-label="State">AZ</td>
+                  <td class="mono" data-label="Phone">602-638-3135</td>
+                  <td data-label="Email">sales@lyonsroofing.com</td>
+                  <td data-label="Website">lyonsroofing.com</td>
+                  <td data-label="Verified"><span class="verified">Yes</span></td>
+                </tr>
+                <tr>
+                  <td class="rownum" aria-hidden="true">6</td>
+                  <td class="biz" data-label="Business">Star Roofing</td>
+                  <td data-label="Trade">Roofing</td>
+                  <td data-label="City">Phoenix</td>
+                  <td data-label="State">AZ</td>
+                  <td class="mono" data-label="Phone">(602) 944-3323</td>
+                  <td data-label="Email">contact@starroofingaz.com</td>
+                  <td data-label="Website">starroofingaz.com</td>
+                  <td data-label="Verified"><span class="verified">Yes</span></td>
+                </tr>
+                <tr>
+                  <td class="rownum" aria-hidden="true">7</td>
+                  <td class="biz" data-label="Business">Prime Plumbing &amp; Heating</td>
+                  <td data-label="Trade">Plumbing</td>
+                  <td data-label="City">Denver</td>
+                  <td data-label="State">CO</td>
+                  <td class="mono" data-label="Phone">(720) 542-8153</td>
+                  <td data-label="Email">info@primeplumbingheating.com</td>
+                  <td data-label="Website">primeplumbingheating.com</td>
+                  <td data-label="Verified"><span class="verified">Yes</span></td>
+                </tr>
+                <tr>
+                  <td class="rownum" aria-hidden="true">8</td>
+                  <td class="biz" data-label="Business">Pronto Plumbing &amp; Rooter</td>
+                  <td data-label="Trade">Plumbing</td>
+                  <td data-label="City">Denver</td>
+                  <td data-label="State">CO</td>
+                  <td class="mono" data-label="Phone">(303) 893-1010</td>
+                  <td data-label="Email">prontoplumbingandclimate@gmail.com</td>
+                  <td data-label="Website">prontoplumbingandrooter.com</td>
+                  <td data-label="Verified"><span class="verified">Yes</span></td>
+                </tr>
+                <tr>
+                  <td class="rownum" aria-hidden="true">9</td>
+                  <td class="biz" data-label="Business">West Atlanta Electric</td>
+                  <td data-label="Trade">Electrical</td>
+                  <td data-label="City">Atlanta</td>
+                  <td data-label="State">GA</td>
+                  <td class="mono" data-label="Phone">(470) 616-4365</td>
+                  <td data-label="Email">quote@westatlantaelectric.com</td>
+                  <td data-label="Website">westatlantaelectric.com</td>
+                  <td data-label="Verified"><span class="verified">Yes</span></td>
+                </tr>
+                <tr>
+                  <td class="rownum" aria-hidden="true">10</td>
+                  <td class="biz" data-label="Business">Sir Paul Electric</td>
+                  <td data-label="Trade">Electrical</td>
+                  <td data-label="City">Atlanta</td>
+                  <td data-label="State">GA</td>
+                  <td class="mono" data-label="Phone">470-388-8756</td>
+                  <td data-label="Email">sirpaulelectric@gmail.com</td>
+                  <td data-label="Website">sirpaulelectric.com</td>
+                  <td data-label="Verified"><span class="verified">Yes</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sheet-summary">
+            <span><b>10</b> rows in this free sample</span>
+            <span><b>4</b> trades — HVAC, roofing, plumbing, electrical</span>
+            <span><b>✓</b> Every row verified</span>
+          </div>
+        </div>
+        <p class="table-caption">This is the free sample — 10 real, verified rows in the exact format of a full list. Download the CSV above to check it in your own spreadsheet or CRM before you order anything.</p>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" aria-labelledby="services-heading">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="services-heading">Services</h2>
+          <p>One specialty, done properly: prospect lists of US home-service contractors, built for the people who sell to them. All four services are here in one place — select one to see exactly what it includes.</p>
+        </div>
+        <div class="svc-overview" role="tablist" aria-label="All services">
+          <button class="svc-tile" type="button" role="tab" id="svc-tab-1" data-svc-tab="1" aria-controls="svc-panel-1" aria-selected="true">
+            <span class="svc-num">01</span>
+            <span class="svc-tile-title">Contractor prospect lists</span>
+            <span class="svc-tile-line">Fresh contractor lists by trade and territory.</span>
+            <span class="svc-tile-cta">What's included</span>
+          </button>
+          <button class="svc-tile" type="button" role="tab" id="svc-tab-2" data-svc-tab="2" aria-controls="svc-panel-2" aria-selected="false" tabindex="-1">
+            <span class="svc-num">02</span>
+            <span class="svc-tile-title">Email finding &amp; verification</span>
+            <span class="svc-tile-line">Hard-to-find business emails, found and verified.</span>
+            <span class="svc-tile-cta">What's included</span>
+          </button>
+          <button class="svc-tile" type="button" role="tab" id="svc-tab-3" data-svc-tab="3" aria-controls="svc-panel-3" aria-selected="false" tabindex="-1">
+            <span class="svc-num">03</span>
+            <span class="svc-tile-title">Enrichment for agencies</span>
+            <span class="svc-tile-line">Ratings, software and license signals added.</span>
+            <span class="svc-tile-cta">What's included</span>
+          </button>
+          <button class="svc-tile" type="button" role="tab" id="svc-tab-4" data-svc-tab="4" aria-controls="svc-panel-4" aria-selected="false" tabindex="-1">
+            <span class="svc-num">04</span>
+            <span class="svc-tile-title">Monthly list building &amp; refresh</span>
+            <span class="svc-tile-line">New rows every month, old rows kept clean.</span>
+            <span class="svc-tile-cta">What's included</span>
+          </button>
+        </div>
+        <div class="svc-panels">
+          <article class="svc-panel" role="tabpanel" id="svc-panel-1" data-svc-panel="1" aria-labelledby="svc-tab-1">
+            <h3>Contractor prospect lists</h3>
+            <p>Fresh lists of HVAC, roofing, plumbing, electrical and garage-door companies, filtered to the trade, state or metro area you sell into.</p>
+            <ul>
+              <li>Business name, phone and website</li>
+              <li>City and state for every row</li>
+              <li>Owner or decision-maker name where public</li>
+              <li>Verified business email where one exists</li>
+            </ul>
+          </article>
+          <article class="svc-panel" role="tabpanel" id="svc-panel-2" data-svc-panel="2" aria-labelledby="svc-tab-2">
+            <h3>Email finding &amp; verification</h3>
+            <p>Most home-service businesses never appear in the big B2B databases, and many publish no email at all. I track down the address and verify it before delivery.</p>
+            <ul>
+              <li>Apollo lookups where coverage exists</li>
+              <li>Company website and Facebook checks</li>
+              <li>Every delivered email verification-checked</li>
+              <li>Dead and duplicate rows removed</li>
+            </ul>
+          </article>
+          <article class="svc-panel" role="tabpanel" id="svc-panel-3" data-svc-panel="3" aria-labelledby="svc-tab-3">
+            <h3>Enrichment for agencies</h3>
+            <p>Extra signals that help you prioritise who to contact first and personalise the first message.</p>
+            <ul>
+              <li>Google rating and review count</li>
+              <li>Field-service software in use (e.g. Jobber, Housecall Pro) where visible</li>
+              <li>License details from state records where published</li>
+            </ul>
+          </article>
+          <article class="svc-panel" role="tabpanel" id="svc-panel-4" data-svc-panel="4" aria-labelledby="svc-tab-4">
+            <h3>Monthly list building &amp; refresh</h3>
+            <p>For agencies running ongoing campaigns: a steady flow of new contractors each month, plus a refresh of your existing list so it stays accurate.</p>
+            <ul>
+              <li>100 new verified rows every month</li>
+              <li>Existing rows re-checked and updated</li>
+              <li>Closed businesses and bad emails removed</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PACKAGES ============ -->
+    <section id="packages" aria-labelledby="packages-heading">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="packages-heading">Packages</h2>
+          <p>Fixed prices, fixed contents. Pick the size that fits your campaign — every package starts with a free 10-row sample on request.</p>
+        </div>
+        <div class="pkg-grid">
+          <article class="pkg">
+            <div class="pkg-name">Starter</div>
+            <div class="pkg-price">$25</div>
+            <div class="pkg-rows">100 verified businesses</div>
+            <ul>
+              <li>1 trade + 1 state or metro area</li>
+              <li>Business name, phone, website</li>
+              <li>City and state</li>
+              <li>Owner name where public</li>
+              <li>Verified email where available</li>
+            </ul>
+            <button class="btn btn-outline" type="button" data-package="Starter — $25 (100 verified businesses)">Start with Starter</button>
+          </article>
+          <article class="pkg featured">
+            <div class="pkg-name">Standard</div>
+            <div class="pkg-price">$75</div>
+            <div class="pkg-rows">300 verified businesses</div>
+            <ul>
+              <li>Everything in Starter</li>
+              <li>Full email verification pass</li>
+              <li>Google rating and review count</li>
+              <li>Field-service software in use, where visible</li>
+            </ul>
+            <button class="btn btn-accent" type="button" data-package="Standard — $75 (300 verified businesses)">Start with Standard</button>
+          </article>
+          <article class="pkg">
+            <div class="pkg-name">Premium</div>
+            <div class="pkg-price">$150</div>
+            <div class="pkg-rows">500 verified businesses</div>
+            <ul>
+              <li>Everything in Standard</li>
+              <li>CRM-ready CSV or Google Sheets</li>
+              <li>Free 10-row sample before you order</li>
+              <li>Formatted for direct import</li>
+            </ul>
+            <button class="btn btn-outline" type="button" data-package="Premium — $150 (500 verified businesses)">Start with Premium</button>
+          </article>
+          <article class="pkg">
+            <div class="pkg-name">Monthly</div>
+            <div class="pkg-price">$200<small> /month</small></div>
+            <div class="pkg-rows">For agencies</div>
+            <ul>
+              <li>100 new verified rows every month</li>
+              <li>Refresh of your existing list</li>
+              <li>Bad emails and closures removed</li>
+              <li>Built for ongoing campaigns</li>
+            </ul>
+            <button class="btn btn-outline" type="button" data-package="Monthly — $200/month (100 new rows + list refresh)">Start with Monthly</button>
+          </article>
+        </div>
+        <p class="pkg-note">Not sure yet? Ask for the free 10-row sample first — real rows in the exact format you would receive, so you can judge the quality before spending anything.</p>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section id="process" aria-labelledby="process-heading">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="process-heading">How I work</h2>
+          <p>Mainstream tools like Apollo and ZoomInfo barely cover small home-service businesses. That gap is exactly why this research is done by hand.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">STEP 1</div>
+            <h3>You set the target</h3>
+            <p>Tell me the trade, the state or metro area, and anything else that matters — company size, services offered, software they use.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 2</div>
+            <h3>Manual research</h3>
+            <p>I find businesses one by one on Google Maps, in state license records, on company websites and on Facebook — the places these companies actually appear.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 3</div>
+            <h3>Verification</h3>
+            <p>Details are cross-checked across sources, duplicates and closed businesses are removed, and every email address is run through verification.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 4</div>
+            <h3>Clean delivery</h3>
+            <p>You receive a tidy CSV or Google Sheet, one business per row, ready to import into your CRM or outreach tool.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY ME ============ -->
+    <section id="why" aria-labelledby="why-heading">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="why-heading">Why work with me</h2>
+        </div>
+        <div class="two-col">
+          <ul class="why-list">
+            <li>
+              <h3>Hands-on Apollo experience</h3>
+              <p>I have hands-on experience with Apollo and email-verification tools from my lead research work — and I know where their coverage stops, which for home-service contractors is early. That is where the manual work starts.</p>
+            </li>
+            <li>
+              <h3>Researched by hand, not scraped</h3>
+              <p>Each business is found and checked individually across Google Maps, state license records, its own website and its Facebook presence. You get businesses that are real and currently operating.</p>
+            </li>
+            <li>
+              <h3>Every email verified</h3>
+              <p>An email only goes on your list after it passes verification. Where no verifiable email exists, the row says so honestly instead of guessing.</p>
+            </li>
+            <li>
+              <h3>No recycled lists</h3>
+              <p>Your list is built for your order, for your trade and territory. It is not a pre-made file resold to the next buyer.</p>
+            </li>
+            <li>
+              <h3>A niche I focus on</h3>
+              <p>I build lists for home-service contractors specifically, so the fields, filters and checks are shaped around how agencies actually sell to these businesses.</p>
+            </li>
+          </ul>
+          <aside class="sources-box">
+            <h3>Where the data comes from</h3>
+            <ul>
+              <li>Google Maps business listings</li>
+              <li>State contractor license records</li>
+              <li>Company websites</li>
+              <li>Facebook business pages</li>
+              <li>Apollo, where it has coverage</li>
+            </ul>
+            <p>All sources are public business information. Rows are delivered as business contact data for B2B outreach.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ORDER BUILDER ============ -->
+    <section aria-labelledby="builder-heading">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="builder-heading">Start an order</h2>
+          <p>Choose your trade, territory and package — this drafts the email for you. Nothing is sent until you press send in your own mail app.</p>
+        </div>
+        <div class="builder">
+          <div class="builder-grid">
+            <div class="field">
+              <label for="sel-trade">Trade</label>
+              <select id="sel-trade">
+                <option>HVAC</option>
+                <option>Roofing</option>
+                <option>Plumbing</option>
+                <option>Electrical</option>
+                <option>Garage Door</option>
+                <option>Mixed home services</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sel-area">Territory</label>
+              <select id="sel-area">
+                <option>Texas</option>
+                <option>Florida</option>
+                <option>Michigan</option>
+                <option>California</option>
+                <option>Arizona</option>
+                <option>Georgia</option>
+                <option>North Carolina</option>
+                <option>Ohio</option>
+                <option>Another state / metro — I'll specify in the email</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sel-package">Package</label>
+              <select id="sel-package">
+                <option>Free 10-row sample</option>
+                <option>Starter — $25 (100 verified businesses)</option>
+                <option>Standard — $75 (300 verified businesses)</option>
+                <option>Premium — $150 (500 verified businesses)</option>
+                <option>Monthly — $200/month (100 new rows + list refresh)</option>
+              </select>
+            </div>
+          </div>
+          <div class="draft" id="draft" aria-live="polite"></div>
+          <div class="builder-actions">
+            <a class="btn btn-accent" id="send-mail" href="mailto:nurnobysony7@gmail.com">Send this by email</a>
+            <button class="btn btn-outline" type="button" id="copy-draft">Copy the text</button>
+            <span class="copy-status" id="copy-status" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact-band" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <h2 id="contact-heading">Try it first: a free 10-row sample</h2>
+        <p>
+          Tell me a trade and a state or metro area, and I will send you 10 real rows in the exact
+          format of a full list — business name, phone, website and verified email where available.
+          Judge the quality yourself before you order anything. I also take projects through Fiverr
+          and Upwork, if you prefer to order there.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-solid" href="mailto:nurnobysony7@gmail.com?subject=Free%2010-row%20sample%20request&body=Hi%20Nurnoby%2C%0A%0AI%27d%20like%20the%20free%2010-row%20sample.%0A%0ATrade%3A%20%0AState%20%2F%20metro%20area%3A%20%0A%0AThanks!">Request the free sample</a>
+          <a class="email-big" href="mailto:nurnobysony7@gmail.com">nurnobysony7@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span>Nurnoby Sony — Lead Research &amp; Prospect List Building</span>
+        <span>Verified US home-service contractor lists · HVAC · Roofing · Plumbing · Electrical · Garage Door</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        /* Free sample download — the CSV is embedded here so the
+           download works standalone, with no hosted file. */
+        var btn = document.getElementById("dl-sample");
+        if (!btn) return;
+        var csv = [
+          "Business,Trade,City,State,Phone,Website,Email",
+          "Strike Force HVAC,HVAC,Dallas,TX,(214) 570-4966,strikeforceac.com,info@strikeforceac.com",
+          "Dallas Heating and Air Conditioning,HVAC,Dallas,TX,972-423-0012,dallasheatingac.com,service@dallasheatingac.com",
+          "MR Air Solutions,HVAC,Dallas,TX,(214) 286-5826,mrairsolutions.com,info@mrairsolutions.com",
+          "Arizona Roofers LLC,Roofing,Phoenix,AZ,(480) 463-3483,arizonaroofers.com,info@arizonaroofers.com",
+          "Lyons Roofing,Roofing,Phoenix,AZ,602-638-3135,lyonsroofing.com,sales@lyonsroofing.com",
+          "Star Roofing,Roofing,Phoenix,AZ,(602) 944-3323,starroofingaz.com,contact@starroofingaz.com",
+          "Prime Plumbing & Heating,Plumbing,Denver,CO,(720) 542-8153,primeplumbingheating.com,info@primeplumbingheating.com",
+          "Pronto Plumbing & Rooter,Plumbing,Denver,CO,(303) 893-1010,prontoplumbingandrooter.com,prontoplumbingandclimate@gmail.com",
+          "West Atlanta Electric,Electrical,Atlanta,GA,(470) 616-4365,westatlantaelectric.com,quote@westatlantaelectric.com",
+          "Sir Paul Electric,Electrical,Atlanta,GA,470-388-8756,sirpaulelectric.com,sirpaulelectric@gmail.com"
+        ].join("\n") + "\n";
+        btn.addEventListener("click", function () {
+          var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "free-sample-10-rows.csv";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var EMAIL = "nurnobysony7@gmail.com";
+        var trade = document.getElementById("sel-trade");
+        var area = document.getElementById("sel-area");
+        var pkg = document.getElementById("sel-package");
+        var draft = document.getElementById("draft");
+        var sendMail = document.getElementById("send-mail");
+        var copyBtn = document.getElementById("copy-draft");
+        var copyStatus = document.getElementById("copy-status");
+
+        function buildDraft() {
+          var isSample = pkg.value.indexOf("Free") === 0;
+          var subject = isSample
+            ? "Free 10-row sample request — " + trade.value + ", " + area.value
+            : "List order — " + pkg.value;
+          var body =
+            "Hi Nurnoby,\n\n" +
+            (isSample
+              ? "I'd like the free 10-row sample, please.\n\n"
+              : "I'd like to order this package:\n" + pkg.value + "\n\n") +
+            "Trade: " + trade.value + "\n" +
+            "Territory: " + area.value + "\n\n" +
+            "Anything else you should know:\n\n" +
+            "Thanks!";
+          draft.textContent = "Subject: " + subject + "\n\n" + body;
+          sendMail.href =
+            "mailto:" + EMAIL +
+            "?subject=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(body);
+          copyStatus.textContent = "";
+          return { subject: subject, body: body };
+        }
+
+        [trade, area, pkg].forEach(function (el) {
+          el.addEventListener("change", buildDraft);
+        });
+
+        document.querySelectorAll("[data-package]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            pkg.value = btn.getAttribute("data-package");
+            buildDraft();
+            document.getElementById("builder-heading").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        copyBtn.addEventListener("click", function () {
+          var d = buildDraft();
+          var text = "Subject: " + d.subject + "\n\n" + d.body;
+          function done() { copyStatus.textContent = "Copied — paste it into any email."; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () {
+              fallbackCopy(text); done();
+            });
+          } else {
+            fallbackCopy(text); done();
+          }
+        });
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) { /* clipboard unavailable */ }
+          document.body.removeChild(ta);
+        }
+
+        buildDraft();
+      })();
+    </script>
+    <script>
+      (function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- Services: overview tiles -> detail panel ---------- */
+        var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-svc-tab]"));
+        var panels = Array.prototype.slice.call(document.querySelectorAll("[data-svc-panel]"));
+        function activateSvc(n, moveFocus) {
+          tabs.forEach(function (t) {
+            var on = t.getAttribute("data-svc-tab") === n;
+            t.setAttribute("aria-selected", on ? "true" : "false");
+            t.tabIndex = on ? 0 : -1;
+            if (on && moveFocus) t.focus();
+          });
+          panels.forEach(function (p) {
+            var on = p.getAttribute("data-svc-panel") === n;
+            if (on) {
+              p.hidden = false;
+              p.classList.remove("active");
+              void p.offsetWidth; /* restart the entry animation */
+              p.classList.add("active");
+            } else {
+              p.hidden = true;
+              p.classList.remove("active");
+            }
+          });
+        }
+        if (tabs.length && panels.length) {
+          tabs.forEach(function (t, i) {
+            t.addEventListener("click", function () {
+              activateSvc(t.getAttribute("data-svc-tab"), false);
+            });
+            t.addEventListener("keydown", function (e) {
+              var j = null;
+              if (e.key === "ArrowRight" || e.key === "ArrowDown") j = (i + 1) % tabs.length;
+              else if (e.key === "ArrowLeft" || e.key === "ArrowUp") j = (i + tabs.length - 1) % tabs.length;
+              else if (e.key === "Home") j = 0;
+              else if (e.key === "End") j = tabs.length - 1;
+              if (j !== null) {
+                e.preventDefault();
+                activateSvc(tabs[j].getAttribute("data-svc-tab"), true);
+              }
+            });
+          });
+          activateSvc("1", false);
+        }
+
+        if (reduceMotion) return;
+
+        /* ---------- Count-up numbers (hero stats + sheet row count) ---------- */
+        function countUp(el, target) {
+          var start = null, dur = 1300;
+          function step(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+        var countEls = document.querySelectorAll("[data-count]");
+        var rowCount = document.getElementById("rowCount");
+        function runCounters(withDelay) {
+          countEls.forEach(function (el) {
+            countUp(el, parseInt(el.getAttribute("data-count"), 10) || 0);
+          });
+          if (rowCount) {
+            if (withDelay) setTimeout(function () { countUp(rowCount, 300); }, 500);
+            else countUp(rowCount, 300);
+          }
+        }
+        runCounters(true);
+
+        /* ---------- Scroll reveal ---------- */
+        var revealTargets = document.querySelectorAll(
+          ".sec-head, .sheet-window, .pkg, .step, .why-list li, .sources-box, .builder, .contact-band h2, .contact-band p, .contact-band .hero-ctas"
+        );
+        revealTargets.forEach(function (el) { el.setAttribute("data-reveal", ""); });
+        /* stagger siblings that share a parent */
+        var groupParents = [];
+        var groupLists = [];
+        revealTargets.forEach(function (el) {
+          var gi = groupParents.indexOf(el.parentNode);
+          if (gi === -1) { groupParents.push(el.parentNode); groupLists.push([]); gi = groupLists.length - 1; }
+          groupLists[gi].push(el);
+        });
+        groupLists.forEach(function (list) {
+          list.forEach(function (el, i) {
+            el.style.transitionDelay = Math.min(i * 70, 350) + "ms";
+          });
+        });
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.intersectionRatio >= 0.12) {
+                /* Reveal once and keep it revealed: once content has
+                   been seen it never disappears again. */
+                entry.target.classList.add("inview");
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: [0, 0.12], rootMargin: "0px 0px -6% 0px" });
+          revealTargets.forEach(function (el) { io.observe(el); });
+        } else {
+          revealTargets.forEach(function (el) { el.classList.add("inview"); });
+        }
+
+        /* ---------- Services entrance: tiles stagger in, panel opens in view ---------- */
+        var svcOverview = document.querySelector(".svc-overview");
+        if (svcOverview) {
+          svcOverview.classList.add("svc-anim");
+          var svcEntered = false;
+          var svcEnter = function () {
+            /* Play the tile stagger once, the first time the section
+               comes into view — after that the tiles stay put and
+               never vanish or replay. */
+            if (svcEntered) return;
+            svcEntered = true;
+            svcOverview.classList.add("inview");
+            var openPanel = document.querySelector(".svc-panel:not([hidden])");
+            if (openPanel && !openPanel.classList.contains("active")) {
+              openPanel.classList.add("active");
+            }
+          };
+          if ("IntersectionObserver" in window) {
+            var svcIo = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.intersectionRatio >= 0.15) {
+                  svcEnter();
+                  svcIo.unobserve(svcOverview);
+                }
+              });
+            }, { threshold: [0, 0.15], rootMargin: "0px 0px -6% 0px" });
+            svcIo.observe(svcOverview);
+          } else {
+            svcEnter();
+          }
+        }
+
+        /* ---------- Scroll parallax ---------- */
+        var plx = Array.prototype.slice.call(document.querySelectorAll("[data-plx]"));
+        if (plx.length) {
+          var plxTicking = false;
+          function plxUpdate() {
+            plxTicking = false;
+            var vh = window.innerHeight;
+            plx.forEach(function (el) {
+              var r = el.getBoundingClientRect();
+              if (r.bottom < -240 || r.top > vh + 240) return;
+              var f = parseFloat(el.getAttribute("data-plx")) || 0;
+              var c = r.top + r.height / 2 - vh / 2;
+              el.style.transform = "translate3d(0," + (c * f).toFixed(1) + "px,0)";
+            });
+          }
+          function plxRequest() {
+            if (!plxTicking) { plxTicking = true; requestAnimationFrame(plxUpdate); }
+          }
+          window.addEventListener("scroll", plxRequest, { passive: true });
+          window.addEventListener("resize", plxRequest);
+          plxUpdate();
+        }
+
+        /* ---------- Hero 3D tilt (fine pointers only) ---------- */
+        var hero = document.querySelector(".hero");
+        var tilt = document.getElementById("sceneTilt");
+        if (hero && tilt && window.matchMedia("(pointer: fine)").matches) {
+          var tx = 0, ty = 0, cx = 0, cy = 0, tiltRaf = null;
+          function tiltLoop() {
+            cx += (tx - cx) * 0.08;
+            cy += (ty - cy) * 0.08;
+            tilt.style.transform =
+              "rotateX(" + (7 + cy).toFixed(2) + "deg) rotateY(" + (-13 + cx).toFixed(2) + "deg)";
+            if (Math.abs(tx - cx) > 0.02 || Math.abs(ty - cy) > 0.02) {
+              tiltRaf = requestAnimationFrame(tiltLoop);
+            } else { tiltRaf = null; }
+          }
+          function tiltKick() { if (!tiltRaf) tiltRaf = requestAnimationFrame(tiltLoop); }
+          hero.addEventListener("pointermove", function (e) {
+            var r = hero.getBoundingClientRect();
+            tx = ((e.clientX - r.left) / r.width - 0.5) * 10;
+            ty = -((e.clientY - r.top) / r.height - 0.5) * 8;
+            tiltKick();
+          });
+          hero.addEventListener("pointerleave", function () { tx = 0; ty = 0; tiltKick(); });
+        }
+
+        /* ---------- Hero entrance — replays on EVERY entry ----------
+           The hero entrance animation runs not only on first page load
+           but every single time the hero comes into view: on first
+           entry, when scrolling back up to it, or when arriving at it
+           from any other part of the page. Whenever the hero has been
+           fully out of view and then enters the viewport again, the
+           FULL entrance replays — headline words rising one by one,
+           the highlight sweep, sub-copy, trade chips, CTAs, the 3D
+           sample sheet with its rows and verified badges, and the
+           stat counters — exactly like the first load, so the text
+           animates in and settles beautifully every time.
+           It is driven with element.animate() (not by toggling CSS
+           classes), so the finished entrance state is never reset —
+           nothing can vanish or stay hidden while the hero is on
+           screen. The replay arms only after the hero has left the
+           viewport completely, and fires once per entry. */
+        if (hero && hero.animate) {
+          var heroState = "unknown"; /* unknown -> in | out */
+          var heroBusy = false;
+          function fullRise(el, delay) {
+            if (!el || !el.animate) return;
+            el.animate(
+              [
+                { opacity: 0, transform: "translateY(26px)" },
+                { opacity: 1, transform: "translateY(0px)" }
+              ],
+              { duration: 850, delay: delay || 0, easing: "cubic-bezier(.22,.61,.36,1)", fill: "backwards" }
+            );
+          }
+          function heroReplay() {
+            /* Top bar settles in first. */
+            fullRise(document.querySelector(".hero-top"), 0);
+            /* Headline words rise one by one, same stagger as load. */
+            Array.prototype.forEach.call(document.querySelectorAll(".hero h1 .w"), function (w, i) {
+              fullRise(w, i * 60);
+            });
+            var em = document.querySelector(".hero h1 em");
+            if (em && em.animate) {
+              em.animate(
+                [
+                  { opacity: 0, transform: "translateY(26px)" },
+                  { opacity: 1, transform: "translateY(0px)" }
+                ],
+                { duration: 850, delay: 420, easing: "cubic-bezier(.22,.61,.36,1)", fill: "backwards" }
+              );
+              em.animate(
+                [{ backgroundSize: "0% 34%" }, { backgroundSize: "100% 34%" }],
+                { duration: 800, delay: 1250, easing: "cubic-bezier(.22,.61,.36,1)", fill: "backwards" }
+              );
+            }
+            /* Copy, chips, CTAs and note follow in load order. */
+            fullRise(document.querySelector(".hero-sub"), 620);
+            fullRise(document.querySelector(".trades"), 720);
+            fullRise(document.querySelector(".hero-ctas"), 820);
+            fullRise(document.querySelector(".hero-note"), 920);
+            /* The 3D sample sheet rises in as one piece... */
+            fullRise(document.querySelector(".scene"), 300);
+            /* ...then its rows slide in and the badges pop, as on load. */
+            Array.prototype.forEach.call(document.querySelectorAll(".sheet-row"), function (row, i) {
+              if (!row.animate) return;
+              row.animate(
+                [
+                  { opacity: 0, transform: "translateX(-14px)" },
+                  { opacity: 1, transform: "translateX(0px)" }
+                ],
+                { duration: 550, delay: 950 + i * 200, easing: "cubic-bezier(.22,.61,.36,1)", fill: "backwards" }
+              );
+            });
+            Array.prototype.forEach.call(document.querySelectorAll(".sheet .verified"), function (badge, i) {
+              if (!badge.animate) return;
+              badge.animate(
+                [
+                  { opacity: 0, transform: "scale(.5)" },
+                  { opacity: 1, transform: "scale(1)" }
+                ],
+                { duration: 450, delay: 1300 + i * 200, easing: "cubic-bezier(.34,1.56,.64,1)", fill: "backwards" }
+              );
+            });
+            /* Stats rise last and the numbers count up again. */
+            fullRise(document.querySelector(".hero-stats"), 1000);
+            setTimeout(function () { runCounters(false); }, 450);
+          }
+          if ("IntersectionObserver" in window) {
+            var heroIo = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting || entry.intersectionRatio === 0) {
+                  /* Hero has left the viewport completely — arm the
+                     full entrance for the next entry, from any
+                     direction (scroll, anchor jump, back to top). */
+                  heroState = "out";
+                } else if (entry.intersectionRatio >= 0.18) {
+                  if (heroState === "out" && !heroBusy) {
+                    heroState = "in";
+                    heroBusy = true;
+                    heroReplay();
+                    setTimeout(function () { heroBusy = false; }, 2100);
+                  } else if (heroState === "unknown") {
+                    /* First load: the CSS entrance is already playing
+                       this same animation, so just mark it seen. */
+                    heroState = "in";
+                  }
+                }
+              });
+            }, { threshold: [0, 0.18, 0.5] });
+            heroIo.observe(hero);
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
