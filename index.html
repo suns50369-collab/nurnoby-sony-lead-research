@@ -237,17 +237,28 @@
       .sec-head h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; }
       .sec-head p { margin-top: 12px; color: var(--ink-soft); font-size: 18px; }
 
-      /* Sample table */
-      .table-scroll { overflow-x: auto; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); }
-      table { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 14.5px; }
-      th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
-      thead th {
+      /* Example row preview (one row from the free sample) */
+      .example { padding: 20px 22px 8px; }
+      .example-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 8px; }
+      .example-tag {
         font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
-        text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint);
-        background: var(--surface-2); border-bottom: 1px solid var(--line-strong);
+        text-transform: uppercase; letter-spacing: .07em;
+        color: var(--amber); background: var(--amber-soft);
+        border-radius: 999px; padding: 4px 12px;
       }
-      tbody tr:last-child td { border-bottom: none; }
-      td.biz { font-weight: 700; }
+      .example-note { font-size: 15px; color: var(--ink-soft); }
+      .example-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; margin: 0; }
+      .ex-field {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+        padding: 10px 0; border-bottom: 1px solid var(--line);
+      }
+      .ex-field dt {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600;
+        text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint);
+        flex-shrink: 0;
+      }
+      .ex-field dd { margin: 0; text-align: right; font-size: 15.5px; overflow-wrap: anywhere; }
+      .ex-field dd.biz { font-weight: 700; }
       .verified {
         display: inline-flex; align-items: center; gap: 6px;
         font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600;
@@ -288,20 +299,6 @@
         border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 11px; color: var(--ink-soft);
         background: var(--surface);
       }
-      .sheet-window .table-scroll { border: none; border-radius: 0; }
-      thead .col-letters th {
-        text-align: center; text-transform: none; letter-spacing: 0;
-        font-size: 11.5px; padding: 6px 14px;
-        background: var(--surface); color: var(--ink-faint);
-        border-bottom: 1px solid var(--line);
-      }
-      th.rownum-h, td.rownum {
-        width: 44px; text-align: center; color: var(--ink-faint);
-        font-family: "IBM Plex Mono", monospace; font-size: 12px;
-      }
-      tbody tr { transition: background-color .2s ease; }
-      tbody tr:nth-child(even) { background: var(--bg); }
-      tbody tr:hover { background: var(--accent-soft); }
       .sheet-summary {
         display: flex; flex-wrap: wrap; gap: 8px 0;
         border-top: 1px solid var(--line-strong); background: var(--surface-2);
@@ -311,9 +308,6 @@
       .sheet-summary span { display: inline-flex; align-items: center; }
       .sheet-summary span + span::before { content: "·"; margin: 0 12px; color: var(--ink-faint); }
       .sheet-summary b { color: var(--accent); margin-right: 6px; }
-      .js .sheet-window.inview tbody tr { animation: rowIn .55s cubic-bezier(.22,.61,.36,1) both; }
-      .js .sheet-window.inview tbody tr:nth-child(2) { animation-delay: .09s; }
-      .js .sheet-window.inview tbody tr:nth-child(3) { animation-delay: .18s; }
 
       /* Services — overview tiles + detail panel */
       .svc-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
@@ -475,27 +469,10 @@
         .svc-panel { padding: 22px 20px; }
         .svc-panel ul { columns: 1; }
         .builder { padding: 24px 20px; }
-        .table-scroll { overflow-x: visible; border: none; background: transparent; border-radius: 0; }
-        table { min-width: 0; font-size: 15px; }
-        thead { display: none; }
-        tbody tr {
-          display: block; background: var(--surface);
-          border: 1px solid var(--line-strong); border-radius: var(--radius);
-          padding: 6px 16px; margin-bottom: 12px;
-        }
-        tbody tr:last-child { margin-bottom: 0; }
-        tbody td {
-          display: flex; justify-content: space-between; align-items: baseline;
-          gap: 18px; padding: 8px 0; white-space: normal; text-align: right;
-        }
-        tbody td::before {
-          content: attr(data-label);
-          font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600;
-          text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint);
-          text-align: left; flex-shrink: 0;
-        }
-        tbody td:last-child { border-bottom: none; }
-        tbody td.rownum { display: none; }
+        .example { padding: 18px 18px 6px; }
+        .example-grid { grid-template-columns: 1fr; }
+        .ex-field { flex-direction: column; align-items: flex-start; gap: 3px; }
+        .ex-field dd { text-align: left; }
         .sheet-summary span + span::before { margin: 0 8px; }
       }
       @media (max-width: 480px) {
@@ -506,7 +483,7 @@
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .rise, .chip, .svc-panel.active, .svc-panel.active h3, .svc-panel.active > p, .svc-panel.active li, .svc-overview.svc-anim .svc-tile, .sheet-row, .sheet .verified, .sheet-main::after, .scene::before, .hero h1 em, .js .sheet-window.inview tbody tr, .hero::before, .trade, .hstat-num { animation: none; }
+        .rise, .chip, .svc-panel.active, .svc-panel.active h3, .svc-panel.active > p, .svc-panel.active li, .svc-overview.svc-anim .svc-tile, .sheet-row, .sheet .verified, .sheet-main::after, .scene::before, .hero h1 em, .hero::before, .trade, .hstat-num { animation: none; }
         .hero h1 em { background-size: 100% 34%; }
         .svc-tile, .pkg, .js [data-reveal] { transition: none; }
         .js [data-reveal] { opacity: 1; transform: none; }
@@ -632,145 +609,53 @@
               <button class="dl-btn" type="button" id="dl-sample">Download free sample (10 rows)</button>
             </span>
           </div>
-          <div class="table-scroll" role="region" aria-label="Free sample — 10 verified contractor rows" tabindex="0">
-            <table>
-              <thead>
-                <tr class="col-letters" aria-hidden="true">
-                  <th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th>
-                </tr>
-                <tr>
-                  <th class="rownum-h" aria-hidden="true">#</th>
-                  <th>Business</th>
-                  <th>Trade</th>
-                  <th>City</th>
-                  <th>State</th>
-                  <th>Phone</th>
-                  <th>Email</th>
-                  <th>Website</th>
-                  <th>Verified</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="rownum" aria-hidden="true">1</td>
-                  <td class="biz" data-label="Business">Strike Force HVAC</td>
-                  <td data-label="Trade">HVAC</td>
-                  <td data-label="City">Dallas</td>
-                  <td data-label="State">TX</td>
-                  <td class="mono" data-label="Phone">(214) 570-4966</td>
-                  <td data-label="Email">info@strikeforceac.com</td>
-                  <td data-label="Website">strikeforceac.com</td>
-                  <td data-label="Verified"><span class="verified">Yes</span></td>
-                </tr>
-                <tr>
-                  <td class="rownum" aria-hidden="true">2</td>
-                  <td class="biz" data-label="Business">Dallas Heating and Air Conditioning</td>
-                  <td data-label="Trade">HVAC</td>
-                  <td data-label="City">Dallas</td>
-                  <td data-label="State">TX</td>
-                  <td class="mono" data-label="Phone">972-423-0012</td>
-                  <td data-label="Email">service@dallasheatingac.com</td>
-                  <td data-label="Website">dallasheatingac.com</td>
-                  <td data-label="Verified"><span class="verified">Yes</span></td>
-                </tr>
-                <tr>
-                  <td class="rownum" aria-hidden="true">3</td>
-                  <td class="biz" data-label="Business">MR Air Solutions</td>
-                  <td data-label="Trade">HVAC</td>
-                  <td data-label="City">Dallas</td>
-                  <td data-label="State">TX</td>
-                  <td class="mono" data-label="Phone">(214) 286-5826</td>
-                  <td data-label="Email">info@mrairsolutions.com</td>
-                  <td data-label="Website">mrairsolutions.com</td>
-                  <td data-label="Verified"><span class="verified">Yes</span></td>
-                </tr>
-                <tr>
-                  <td class="rownum" aria-hidden="true">4</td>
-                  <td class="biz" data-label="Business">Arizona Roofers LLC</td>
-                  <td data-label="Trade">Roofing</td>
-                  <td data-label="City">Phoenix</td>
-                  <td data-label="State">AZ</td>
-                  <td class="mono" data-label="Phone">(480) 463-3483</td>
-                  <td data-label="Email">info@arizonaroofers.com</td>
-                  <td data-label="Website">arizonaroofers.com</td>
-                  <td data-label="Verified"><span class="verified">Yes</span></td>
-                </tr>
-                <tr>
-                  <td class="rownum" aria-hidden="true">5</td>
-                  <td class="biz" data-label="Business">Lyons Roofing</td>
-                  <td data-label="Trade">Roofing</td>
-                  <td data-label="City">Phoenix</td>
-                  <td data-label="State">AZ</td>
-                  <td class="mono" data-label="Phone">602-638-3135</td>
-                  <td data-label="Email">sales@lyonsroofing.com</td>
-                  <td data-label="Website">lyonsroofing.com</td>
-                  <td data-label="Verified"><span class="verified">Yes</span></td>
-                </tr>
-                <tr>
-                  <td class="rownum" aria-hidden="true">6</td>
-                  <td class="biz" data-label="Business">Star Roofing</td>
-                  <td data-label="Trade">Roofing</td>
-                  <td data-label="City">Phoenix</td>
-                  <td data-label="State">AZ</td>
-                  <td class="mono" data-label="Phone">(602) 944-3323</td>
-                  <td data-label="Email">contact@starroofingaz.com</td>
-                  <td data-label="Website">starroofingaz.com</td>
-                  <td data-label="Verified"><span class="verified">Yes</span></td>
-                </tr>
-                <tr>
-                  <td class="rownum" aria-hidden="true">7</td>
-                  <td class="biz" data-label="Business">Prime Plumbing &amp; Heating</td>
-                  <td data-label="Trade">Plumbing</td>
-                  <td data-label="City">Denver</td>
-                  <td data-label="State">CO</td>
-                  <td class="mono" data-label="Phone">(720) 542-8153</td>
-                  <td data-label="Email">info@primeplumbingheating.com</td>
-                  <td data-label="Website">primeplumbingheating.com</td>
-                  <td data-label="Verified"><span class="verified">Yes</span></td>
-                </tr>
-                <tr>
-                  <td class="rownum" aria-hidden="true">8</td>
-                  <td class="biz" data-label="Business">Pronto Plumbing &amp; Rooter</td>
-                  <td data-label="Trade">Plumbing</td>
-                  <td data-label="City">Denver</td>
-                  <td data-label="State">CO</td>
-                  <td class="mono" data-label="Phone">(303) 893-1010</td>
-                  <td data-label="Email">prontoplumbingandclimate@gmail.com</td>
-                  <td data-label="Website">prontoplumbingandrooter.com</td>
-                  <td data-label="Verified"><span class="verified">Yes</span></td>
-                </tr>
-                <tr>
-                  <td class="rownum" aria-hidden="true">9</td>
-                  <td class="biz" data-label="Business">West Atlanta Electric</td>
-                  <td data-label="Trade">Electrical</td>
-                  <td data-label="City">Atlanta</td>
-                  <td data-label="State">GA</td>
-                  <td class="mono" data-label="Phone">(470) 616-4365</td>
-                  <td data-label="Email">quote@westatlantaelectric.com</td>
-                  <td data-label="Website">westatlantaelectric.com</td>
-                  <td data-label="Verified"><span class="verified">Yes</span></td>
-                </tr>
-                <tr>
-                  <td class="rownum" aria-hidden="true">10</td>
-                  <td class="biz" data-label="Business">Sir Paul Electric</td>
-                  <td data-label="Trade">Electrical</td>
-                  <td data-label="City">Atlanta</td>
-                  <td data-label="State">GA</td>
-                  <td class="mono" data-label="Phone">470-388-8756</td>
-                  <td data-label="Email">sirpaulelectric@gmail.com</td>
-                  <td data-label="Website">sirpaulelectric.com</td>
-                  <td data-label="Verified"><span class="verified">Yes</span></td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="example">
+            <div class="example-head">
+              <span class="example-tag">Example row</span>
+              <span class="example-note">One row from the free sample, shown so you can see exactly what you receive.</span>
+            </div>
+            <dl class="example-grid">
+              <div class="ex-field">
+                <dt>Business</dt>
+                <dd class="biz">Example Business Name</dd>
+              </div>
+              <div class="ex-field">
+                <dt>Trade</dt>
+                <dd>Example Trade</dd>
+              </div>
+              <div class="ex-field">
+                <dt>City</dt>
+                <dd>Example City</dd>
+              </div>
+              <div class="ex-field">
+                <dt>State</dt>
+                <dd>Example State</dd>
+              </div>
+              <div class="ex-field">
+                <dt>Phone</dt>
+                <dd class="mono">Example Phone Number</dd>
+              </div>
+              <div class="ex-field">
+                <dt>Email</dt>
+                <dd>example@email.com</dd>
+              </div>
+              <div class="ex-field">
+                <dt>Website</dt>
+                <dd>example-website.com</dd>
+              </div>
+              <div class="ex-field">
+                <dt>Verified</dt>
+                <dd><span class="verified">Yes</span></dd>
+              </div>
+            </dl>
           </div>
           <div class="sheet-summary">
-            <span><b>10</b> rows in this free sample</span>
+            <span><b>10</b> rows in the free sample download</span>
             <span><b>4</b> trades — HVAC, roofing, plumbing, electrical</span>
             <span><b>✓</b> Every row verified</span>
           </div>
         </div>
-        <p class="table-caption">This is the free sample — 10 real, verified rows in the exact format of a full list. Download the CSV above to check it in your own spreadsheet or CRM before you order anything.</p>
+        <p class="table-caption">The example above is one row from the free sample. Download the CSV above to get all 10 rows — real, verified businesses in the exact format of a full list — and check them in your own spreadsheet or CRM before you order anything.</p>
       </div>
     </section>
 
@@ -1148,13 +1033,17 @@
         copyBtn.addEventListener("click", function () {
           var d = buildDraft();
           var text = "Subject: " + d.subject + "\n\n" + d.body;
-          function done() { copyStatus.textContent = "Copied — paste it into any email."; }
+          function done(ok) {
+            copyStatus.textContent = ok
+              ? "Copied — paste it into any email."
+              : "Copy didn't work here — select the draft text above and copy it manually.";
+          }
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(done, function () {
-              fallbackCopy(text); done();
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () {
+              done(fallbackCopy(text));
             });
           } else {
-            fallbackCopy(text); done();
+            done(fallbackCopy(text));
           }
         });
 
@@ -1165,8 +1054,10 @@
           ta.style.opacity = "0";
           document.body.appendChild(ta);
           ta.select();
-          try { document.execCommand("copy"); } catch (e) { /* clipboard unavailable */ }
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { /* clipboard unavailable */ }
           document.body.removeChild(ta);
+          return ok;
         }
 
         buildDraft();
@@ -1466,6 +1357,150 @@
             heroIo.observe(hero);
           }
         }
+      })();
+    </script>
+    <script>
+      (function () {
+        /* ---------- Mailto fallback ----------
+           Every email button on this page is a mailto: link. Inside
+           in-app browsers and embedded webviews (and on any device with
+           no mail app set up) a mailto: tap can silently do nothing —
+           the button looks dead. So the click is backed by a chain:
+           1. Let the mailto: proceed as usual. If a mail app answers,
+              the blur / visibilitychange / pagehide marks it and no
+              fallback fires.
+           2. If the page is still in front ~900ms later, open the same
+              message in Gmail's web compose window instead.
+           3. If even that popup is blocked (embedded webviews often
+              block window.open outright, which used to leave the
+              button looking completely dead), fall back to copying:
+              for the order builder's "Send this by email" button the
+              full drafted message is copied to the clipboard and the
+              status line beside the button says so, so the click
+              always produces a visible result. */
+        function mailtoParts(href) {
+          var m = /^mailto:([^?]*)(?:\?(.*))?$/i.exec(href || "");
+          if (!m) return null;
+          var to = m[1] || "";
+          try { to = decodeURIComponent(to); } catch (e) { /* keep raw */ }
+          var params = {};
+          (m[2] || "").split("&").forEach(function (pair) {
+            if (!pair) return;
+            var i = pair.indexOf("=");
+            var k = (i === -1 ? pair : pair.slice(0, i)).toLowerCase();
+            var v = i === -1 ? "" : pair.slice(i + 1);
+            try { params[k] = decodeURIComponent(v.replace(/\+/g, " ")); }
+            catch (e) { params[k] = v; }
+          });
+          return { to: to, subject: params.subject || "", body: params.body || "" };
+        }
+        function gmailComposeUrl(parts) {
+          if (!parts) return null;
+          var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(parts.to);
+          if (parts.subject) url += "&su=" + encodeURIComponent(parts.subject);
+          if (parts.body) url += "&body=" + encodeURIComponent(parts.body);
+          return url;
+        }
+        function copyText(text, done) {
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { /* clipboard unavailable */ }
+            document.body.removeChild(ta);
+            done(ok);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+          } else {
+            fallback();
+          }
+        }
+        document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+          link.addEventListener("click", function () {
+            var parts = mailtoParts(link.getAttribute("href"));
+            var url = gmailComposeUrl(parts);
+            if (!url) return;
+            var answered = false;
+            function mark() { answered = true; }
+            function onVis() { if (document.hidden) mark(); }
+            window.addEventListener("blur", mark);
+            window.addEventListener("pagehide", mark);
+            document.addEventListener("visibilitychange", onVis);
+            setTimeout(function () {
+              window.removeEventListener("blur", mark);
+              window.removeEventListener("pagehide", mark);
+              document.removeEventListener("visibilitychange", onVis);
+              if (answered) return;
+              var win = null;
+              try { win = window.open(url, "_blank"); } catch (e) { /* popup blocked */ }
+              if (win) {
+                try { win.opener = null; } catch (e) { /* cross-origin guard */ }
+                return;
+              }
+              /* Popup blocked too — last resort for the order builder's
+                 send button: copy the drafted message and report it in
+                 the status line that already sits beside the button. */
+              if (link.id === "send-mail" && parts) {
+                var status = document.getElementById("copy-status");
+                var text =
+                  "To: " + parts.to + "\n" +
+                  "Subject: " + parts.subject + "\n\n" + parts.body;
+                copyText(text, function (ok) {
+                  if (status) {
+                    status.textContent = ok
+                      ? "Your mail app didn't open here — the message is copied. Paste it into a new email to " + parts.to + "."
+                      : "Your mail app didn't open here — the draft above has everything; copy it into a new email to " + parts.to + ".";
+                  }
+                });
+              }
+            }, 900);
+          });
+        });
+
+        /* ---------- Reveal safety net ----------
+           The scroll-reveal effects hide content until an
+           IntersectionObserver fires. If that callback never runs
+           (fast scroll-throughs, some embedded webviews), real content
+           — including the service tiles, which are buttons — could
+           stay invisible and unclickable. This net reveals anything
+           near the viewport on scroll / resize / shortly after load,
+           producing exactly the same end state as the observer path;
+           the entrance animations themselves are unchanged. */
+        function nearViewport(el, slack) {
+          if (!el) return false;
+          var r = el.getBoundingClientRect();
+          var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+          return r.bottom >= -slack && r.top <= vh + slack;
+        }
+        function revealSvcOverview() {
+          var o = document.querySelector(".svc-overview");
+          if (!o || !o.classList.contains("svc-anim") || o.classList.contains("inview")) return;
+          o.classList.add("inview");
+          var openPanel = document.querySelector(".svc-panel:not([hidden])");
+          if (openPanel && !openPanel.classList.contains("active")) {
+            openPanel.classList.add("active");
+          }
+        }
+        var netTicking = false;
+        function netCheck() {
+          netTicking = false;
+          document.querySelectorAll("[data-reveal]:not(.inview)").forEach(function (el) {
+            if (nearViewport(el, 240)) el.classList.add("inview");
+          });
+          if (nearViewport(document.querySelector(".svc-overview"), 240)) revealSvcOverview();
+        }
+        function netRequest() {
+          if (!netTicking) { netTicking = true; requestAnimationFrame(netCheck); }
+        }
+        window.addEventListener("scroll", netRequest, { passive: true });
+        window.addEventListener("resize", netRequest);
+        netRequest();
+        setTimeout(netRequest, 1200);
       })();
     </script>
   </body>
