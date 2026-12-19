@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://suns50369-collab.github.io/nurnoby-sony-lead-research/sitemap.xml
